@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f28">
+  <meta name="description" content="Egy egyszerű blackjack játék a böngészőben.">
+  <title>Blackjack | 21</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="table">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Blackjack, kezdőlap"><span class="brand-mark">♠</span> BLACKJACK <span class="brand-number">/ 21</span></a>
+      <span class="top-label">EGYSZERŰ KÁRTYAJÁTÉK</span>
+    </header>
+
+    <section class="game" aria-label="Blackjack játék">
+      <div class="game-heading"><span class="eyebrow">EGY PAKLI. EGY JÁTSZMA.</span><h1>Blackjack<span>.</span></h1><p>Kerülj minél közelebb a 21-hez!</p></div>
+
+      <div class="play-area">
+        <div class="hand-section">
+          <div class="hand-heading"><div><span class="hand-kicker">ELLENFÉL</span><h2>Bank</h2></div><span class="score" id="dealer-score">—</span></div>
+          <div class="cards" id="dealer-cards" aria-label="A bank lapjai"></div>
+        </div>
+        <div class="divider"><span>♠</span></div>
+        <div class="hand-section">
+          <div class="hand-heading"><div><span class="hand-kicker">TE KÖVETKEZEL</span><h2>Játékos</h2></div><span class="score" id="player-score">—</span></div>
+          <div class="cards" id="player-cards" aria-label="A játékos lapjai"></div>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <div class="message" id="message" role="status" aria-live="polite">Kérsz még egy lapot?</div>
+        <div class="actions"><button class="button button-primary" id="hit" type="button">Lap felvétele <span>+</span></button><button class="button button-secondary" id="stand" type="button">Megállok</button><button class="button button-primary" id="restart" type="button" hidden>Új játék <span>↻</span></button></div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>JÁTSSZ EGY KÖRT</span><span>♣ &nbsp; ♦ &nbsp; ♥ &nbsp; ♠</span></footer>
+  </main>
+</body>
+</html>
