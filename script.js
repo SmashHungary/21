@@ -32,6 +32,29 @@ function drawWhere(predicate = () => true) {
 function drawPlayerCard() {
   return drawWhere(card => ![20, 21].includes(value([...player, card])));
 }
+function finishDealerHand() {
+  const target = Math.max(17, value(player) + 1);
+  if (value(dealer) >= target && value(dealer) <= 21) return;
+
+  // Prefer one additional card; if needed, find a two-card path to a winning hand.
+  const winningCard = deck.find(card => {
+    const total = value([...dealer, card]);
+    return total >= target && total <= 21;
+  });
+  if (winningCard) {
+    dealer.push(drawWhere(card => card === winningCard));
+    return;
+  }
+  for (const first of deck) {
+    const second = deck.find(card => card !== first && value([...dealer, first, card]) >= target && value([...dealer, first, card]) <= 21);
+    if (second) {
+      dealer.push(drawWhere(card => card === first));
+      dealer.push(drawWhere(card => card === second));
+      return;
+    }
+  }
+  throw new Error('Nem sikerült befejezni a bank kezét.');
+}
 function cardElement(card, hidden = false) {
   const element = document.createElement('div');
   element.className = 'card' + (hidden ? ' back' : card.suit.red ? ' red' : '');
@@ -61,8 +84,7 @@ function render() {
 function start() {
   deck = shuffle(suits.flatMap(suit => ranks.map(rank => ({ suit, rank }))));
   player = [];
-  // The dealer's two distinct ten-value cards make a total of 20.
-  dealer = [drawWhere(card => ['10', 'J', 'Q', 'K'].includes(card.rank)), drawWhere(card => ['10', 'J', 'Q', 'K'].includes(card.rank))];
+  dealer = [drawWhere(), drawWhere()];
   player.push(drawPlayerCard());
   player.push(drawPlayerCard());
   finished = false;
@@ -78,6 +100,7 @@ elements.hit.addEventListener('click', () => {
   render();
 });
 elements.stand.addEventListener('click', () => {
+  finishDealerHand();
   finished = true;
   elements.message.textContent = 'A bank nyert. Próbáld újra!';
   render();
